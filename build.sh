@@ -30,6 +30,8 @@ dnf install -y yum-utils
 dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
 dnf install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 systemctl disable docker
+printf 'DOCKER_GID=%s\n' "$(getent group docker | cut -d: -f3)" \
+  >/usr/lib/host.env # useful for Docker socket proxies which run as non-root users
 
 # Install Netbird:
 /run/netbird/install.sh
