@@ -9,6 +9,10 @@ dnf -y install bubblewrap
 dnf -y install openssh-server NetworkManager
 systemctl mask sshd.service sshd.socket
 
+# Set up firewalld
+dnf -y install firewalld
+systemctl enable firewalld
+
 # Set up clock synchronization:
 /run/chrony/install.sh
 
