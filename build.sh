@@ -11,7 +11,7 @@ systemctl mask sshd.service sshd.socket
 
 # Set up firewalld
 dnf -y install firewalld
-systemctl disable firewalld # firewalld must be enabled by host-config confext after provisioning via ssh
+systemctl enable firewalld
 
 # Set up clock synchronization:
 /run/chrony/install.sh
